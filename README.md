@@ -8,7 +8,12 @@ A lightweight command-line habit and daily streak tracker that stores entries lo
 - `habit-pulse log <name>` — Mark a habit as completed for today.
 - `habit-pulse status` — View today's progress and active streaks.
 - `habit-pulse list` — List all tracked habits.
+- `habit-pulse health` — Verify that the CLI runs cleanly.
 
-## Project Status
+## Local Setup and Run
 
-Currently in **Week 1** initial setup (bootstrapping repository structure, architecture, and core module).
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+habit-pulse health
