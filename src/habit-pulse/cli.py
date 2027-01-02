@@ -20,10 +20,19 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def run_health_check() -> int:
+    """Print a basic smoke-test status line."""
+    print("HabitPulse CLI is healthy (v0.1.0).")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the HabitPulse CLI."""
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "health":
+        return run_health_check()
 
     if args.command is None:
         parser.print_help()
